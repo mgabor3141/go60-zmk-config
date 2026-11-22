@@ -384,7 +384,7 @@
             compatible = "zmk,behavior-sticky-key";
             #binding-cells = <1>;
             bindings = <&kp>;
-            release-after-ms = <200>;
+            release-after-ms = <300>;
             quick-release;
             ignore-modifiers;
         };
@@ -470,7 +470,7 @@
             bindings = <
                 &kp LS(TAB)  &trans  &trans  &trans  &trans    &trans        &trans  &trans  &trans  &trans  &trans  &trans
                      &trans  &trans  &trans  &trans  &trans    &trans        &trans  &trans  &trans  &trans  &trans  &trans
-                     &trans  &trans  &trans  &trans  &trans    &trans        &trans  &trans  &trans  &trans  &trans  &trans 
+                     &trans  &trans  &trans  &trans  &trans    &trans        &trans  &trans  &trans  &trans  &trans  &trans
                    &kp LALT  &trans  &trans  &trans  &trans    &trans        &trans  &trans  &trans  &trans  &trans  &trans
                                      &trans  &trans  &trans                          &trans  &trans  &trans
                                                &trans  &trans  &kp F14       &trans  &trans  &trans
