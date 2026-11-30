@@ -12,7 +12,7 @@ trap 'rm -f "$YAML_TMP" "$SVG_TMP"' EXIT
 KEYMAP=(uvx --from keymap-drawer keymap -c keymap_drawer.config.yaml)
 
 "${KEYMAP[@]}" parse -z config/go60.keymap \
-  --layer-names Base Nav Symbol Function WM Gaming Mouse Magic \
+  --layer-names Base Nav Symbol Function Gaming Mouse Magic \
   >"$YAML_TMP"
 
 "${KEYMAP[@]}" draw "$YAML_TMP" -j config/info.json \

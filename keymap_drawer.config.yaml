@@ -70,8 +70,13 @@ parse_config:
 
     # Name custom macros and actions by what they do.
     "&td_LAYER_Nav": "NAV"
-    "&TH_magic LAYER_Magic LS(TAB)": {t: "Shift ⇥", h: "MAGIC"}
-    "&TH_wm_layer 0 F20": {t: "F20", h: "WM"}
+    "&function_layer": "Fn"
+    "&gaming_toggle": "Gaming"
+    "&cancel_held_key LCTRL": "Ctrl"
+    "&cancel_held_key LALT": "Alt"
+    "&bsk LSHFT LSHFT": "Shift"
+    "&bsk RSHFT RSHFT": "RShift"
+    "&TH_magic LAYER_Magic ESC": {t: "Esc", h: "MAGIC"}
     "&triple_backtick": "```"
     "&sur LBKT RBKT": "Wrap []"
     "&sur LS(N9) LS(N0)": "Wrap ()"

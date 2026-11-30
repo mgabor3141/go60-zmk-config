@@ -1,7 +1,6 @@
-layout: {zmk_keyboard: go60}
 layers:
   Base:
-  - {t: ESC, h: '&magic_layer 7'}
+  - {t: Esc, h: MAGIC}
   - '1'
   - '2'
   - '3'
@@ -12,7 +11,7 @@ layers:
   - '8'
   - '9'
   - '0'
-  - '&function_layer'
+  - Fn
   - ⇥
   - Q
   - W
@@ -25,7 +24,7 @@ layers:
   - O
   - P
   - ''''
-  - {t: LSHFT, h: LSHFT}
+  - Shift
   - A
   - S
   - D
@@ -36,8 +35,8 @@ layers:
   - K
   - L
   - ;
-  - {t: RSHFT, h: RSHFT}
-  - {t: Sft+TAB, h: '&cancel_held_key LALT'}
+  - RShift
+  - LALT
   - Z
   - X
   - C
@@ -55,14 +54,14 @@ layers:
   - ←
   - →
   - F15
-  - {t: F20, h: WM}
-  - {t: ↵, h: '&cancel_held_key LCTRL'}
+  - LGUI
+  - {t: ↵, h: Ctrl}
   - NAV
   - {t: Symbol, h: sticky}
   - ␣
   - $$mdi:backspace-outline$$
   Nav:
-  - Sft+ESC
+  - Sft+ ESC
   - Wrap []
   - '`'
   - Wrap ()
@@ -74,12 +73,12 @@ layers:
   - F9
   - F10
   - F11
-  - Ctl+`
-  - Ctl+Sft+P
-  - Ctl+LEFT
+  - Sft+ TAB
+  - Ctl+Sft+ P
+  - Ctl+ LEFT
   - ↑
-  - Ctl+RIGHT
-  - {t: Pg↑, h: Ctl+HOME}
+  - Ctl+ RIGHT
+  - {t: Pg↑, h: Ctl+ HOME}
   - KP ×
   - KP 7
   - KP 8
@@ -98,12 +97,12 @@ layers:
   - KP 6
   - KP +
   - {t: ▽, type: trans}
-  - {t: Alt+TAB, h: '&cancel_held_key LALT'}
-  - Ctl+Sft+Z
-  - Ctl+RET
-  - Meh+C
-  - Meh+V
-  - {t: Pg↓, h: Ctl+END}
+  - {t: ▽, type: trans}
+  - Ctl+Sft+ Z
+  - Ctl+ RET
+  - Meh+ C
+  - Meh+ V
+  - {t: Pg↓, h: Ctl+ END}
   - ⇥
   - KP 1
   - KP 2
@@ -241,67 +240,6 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  WM:
-  - Sft+TAB
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - LALT
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - F14
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -492,4 +430,4 @@ combos:
 - p: [48, 49]
   k: F13
 - p: [0, 56]
-  k: '&gaming_toggle'
+  k: Gaming
