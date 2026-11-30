@@ -14,7 +14,7 @@ The thumb keys provide the main layer access:
 - **Gaming** replaces tap-hold and sticky behavior with plain modifiers and keys for predictable game input; games using WASD need to be rebound to ESDF.
 - **Magic** contains media and display controls, RGB settings, Bluetooth profiles, USB output selection, sleep, reset, and bootloader controls.
 
-WM and Mouse are utility layers for few-key remapping and are not rendered.
+Mouse is a utility layer used by the trackpad's click remap and is not rendered.
 
 ## Keymap diagram
 
@@ -48,9 +48,9 @@ The placement of Ctrl and Shift allows the most common shortcuts to be typed wit
 
 ### Window management
 
-The window-manager key—Super on Linux and Meh (Cmd+Ctrl+Option) on macOS—is positioned to take maximum advantage of the left half. I use WM+ESDF for directional window switching: workspaces up/down and scrolling windows left/right. Adding the pinky Shift turns focus actions into window moves.
+The window-manager key—Super on Linux and Meh (Cmd+Ctrl+Option) on macOS—is a plain key on the left thumb. It is held together with the Nav layer's arrows for directional window switching: workspaces up/down and scrolling windows left/right, with the pinky Shift turning focus actions into window moves. Resizing, floating and direct workspace activation stay in the window manager's own bindings.
 
-The remaining keys cover resizing, floating toggle, and direct workspace activation. I use:
+I use:
 
 - [AeroSpace](https://github.com/mgabor3141/dots/tree/main/dot_config/aerospace) on macOS
 - [Niri](https://github.com/mgabor3141/dots/blob/main/dot_config/niri/config.kdl) on Linux
@@ -98,17 +98,24 @@ docker volume rm go60-zmk-src go60-build-cache
 
 ### Firmware fork
 
-This config pins reviewed commit [`eca8146653f9`](https://github.com/mgabor3141/zmk/commit/eca8146653f9c8075b20e4b570e1bbae10151368) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
+This config pins reviewed commit [`14fde986`](https://github.com/mgabor3141/zmk/commit/14fde9869d6a536c87648d0ca6d18c064c1c7a97) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
 
 - A Go60 board definition ported to the Zephyr 4.1 board structure
 - The right-hand thumb pixel-lookup fix
 - [petejohanson’s cirque-input-module](https://github.com/petejohanson/cirque-input-module) for trackpad Z-min filtering, which Zephyr 4.1’s built-in driver lacks
+- Per-endpoint HID report remapping (`&endpoint_os`), so one keymap works on Linux and macOS
+- Per-endpoint default layer (`&default_layer`), persisted in flash
+- Per-key RGB underglow layer indicators and a BLE/battery status overlay
+- Bootloader-reset fixes for the Go60
+
+The pin appears in `build.sh`, `Dockerfile`, `build.bat` and `.github/workflows/build.yml`; bump all four together.
 
 ## Repository structure
 
 ```text
 config/
-  go60.keymap      # keymap definition
+  go60.keymap      # keymap definition (layer numbers are defined here and
+                   # mirrored in the firmware's RGB indicator tables)
   go60.conf        # Kconfig options
 build.sh           # build in Docker and output go60.uf2
 flash.sh           # build and flash both halves via the USB bootloader
