@@ -27,7 +27,7 @@ Hardcoded in `~/dev/go60-zmk/app/src/rgb_underglow.c`. Layer numbers in indicato
 
 When macOS is active, the HID report is rewritten before sending:
 - Phase 1: modifier bit swap (LCTRL<->LGUI, RGUI->LCTRL)
-- Phase 2: key-specific overrides (word nav, Tab un-swap, Home/End, F13/F21)
+- Phase 2: key-specific overrides (word nav, Tab un-swap, Home/End, F13)
 
 This means ALL layers work correctly on macOS without duplication. The remap operates on a temporary copy of the report; ZMK's internal state is unaffected.
 
