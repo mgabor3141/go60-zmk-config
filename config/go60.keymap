@@ -358,7 +358,7 @@
             compatible = "zmk,behavior-sticky-key";
             #binding-cells = <1>;
             bindings = <&kp>;
-            release-after-ms = <300>;
+            release-after-ms = <500>;
             quick-release;
             ignore-modifiers;
         };
