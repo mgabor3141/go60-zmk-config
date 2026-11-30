@@ -9,7 +9,9 @@ YAML_TMP=$(mktemp)
 SVG_TMP=$(mktemp)
 trap 'rm -f "$YAML_TMP" "$SVG_TMP"' EXIT
 
-KEYMAP=(uvx --from keymap-drawer keymap -c keymap_drawer.config.yaml)
+# tree_sitter needs the pre-0.23 API that keymap-drawer still calls (Language.query),
+# otherwise uvx resolves a tree_sitter that breaks parsing.
+KEYMAP=(uvx --from keymap-drawer --with 'tree_sitter==0.22.2' keymap -c keymap_drawer.config.yaml)
 
 "${KEYMAP[@]}" parse -z config/go60.keymap \
   --layer-names Base Nav Symbol Function Gaming Mouse Magic \
