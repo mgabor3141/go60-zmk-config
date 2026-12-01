@@ -64,6 +64,12 @@ I use:
 - Semicolon and colon are swapped; I do not program in languages that mandate semicolons.
 - Mouse 4 and 5 are mapped to the outer reach keys on the base layer. Pressing both is a global microphone mute.
 
+### Trackpads
+
+The right pad moves the pointer and the left pad scrolls; both are Cirque Pinnacle pads driven by [nxtkb’s cirque-input-module](https://github.com/nxtkb/cirque-input-module). A tap on the right pad is a left click.
+
+On the Magic layer, three keys adjust the pointer speed: slower, faster and reset to 1x. The speed is saved per endpoint (USB, and each BLE profile) in flash, so it survives reboots and follows the device you switch to. The range is 0.1x–4x around a 1x position of 50.
+
 ---
 
 ## Building and flashing
@@ -98,11 +104,11 @@ docker volume rm go60-zmk-src go60-build-cache
 
 ### Firmware fork
 
-This config pins reviewed commit [`6bcfe5c7`](https://github.com/mgabor3141/zmk/commit/6bcfe5c7f6abcbb44b3c82839b78dcfbc94a082b) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
+This config pins reviewed commit [`6887b6f8`](https://github.com/mgabor3141/zmk/commit/6887b6f8559523ab305d36717405b2297902ed39) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
 
 - A Go60 board definition ported to the Zephyr 4.1 board structure
 - The right-hand thumb pixel-lookup fix
-- [petejohanson’s cirque-input-module](https://github.com/petejohanson/cirque-input-module) for trackpad Z-min filtering, which Zephyr 4.1’s built-in driver lacks
+- [nxtkb’s cirque-input-module](https://github.com/nxtkb/cirque-input-module), a fork of petejohanson’s driver with Z-min filtering plus runtime pointer and scroll speed, hold-to-scroll and absolute-data-mode gestures; Zephyr 4.1’s built-in driver has none of these
 - Per-endpoint HID report remapping (`&endpoint_os`), so one keymap works on Linux and macOS
 - Per-endpoint default layer (`&default_layer`), persisted in flash
 - Per-key RGB underglow layer indicators and a BLE/battery status overlay
