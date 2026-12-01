@@ -15,7 +15,7 @@ jobs:
         run: |
           git init -q /zmk
           git -C /zmk remote add origin https://github.com/mgabor3141/zmk.git
-          git -C /zmk fetch origin c45914b5745de17b04dcc8dc8f7157c246f1ec81 --depth 5
+          git -C /zmk fetch origin 09f6154464650fd8ec1f1123035ec9a7dc68bf7c --depth 5
           git -C /zmk checkout -q FETCH_HEAD
       - name: Initialize west workspace
         working-directory: /zmk
