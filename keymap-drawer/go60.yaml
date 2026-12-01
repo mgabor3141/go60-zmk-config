@@ -57,7 +57,7 @@ layers:
   - F15
   - LGUI
   - {t: ↵, h: Ctrl}
-  - NAV
+  - {h: '&nav_momentary 1'}
   - {t: Symbol, h: sticky}
   - ␣
   - $$mdi:backspace-outline$$
