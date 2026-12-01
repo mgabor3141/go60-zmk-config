@@ -385,9 +385,10 @@
     combos {
         compatible = "zmk,combos";
 
-        combo_F13 {
+        /* Both left thumbs: the microphone mute latch, without the Magic layer. */
+        combo_mic_mute {
             key-positions = <POS_LH_C4R5 POS_LH_C3R5>;
-            bindings = <&kp F13>;
+            bindings = <&mic_mute>;
         };
 
         // Activate gaming layer
