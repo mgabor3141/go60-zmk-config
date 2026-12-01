@@ -23,33 +23,53 @@ if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" && -n "${XDG_RUNTIME_DIR:-}" && -S "${X
   export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 fi
 
-# Notifications are a convenience, not a requirement. Without a session bus or
-# notify-send the script behaves like the old one: prompts on stdout, no
-# balloon. --no-notify forces that mode even when a session is reachable.
+# --- Notifications (opt-in with --notify) -------------------------------------
+# Off by default: the script then behaves like a plain CLI and only writes to
+# stdout. With --notify the desktop is kept informed, and the script refuses to
+# start when it cannot do that, instead of flashing silently.
 NOTIFY_ENABLED=0
-if [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]] && command -v notify-send >/dev/null 2>&1; then
-  NOTIFY_ENABLED=1
-fi
-
-# --- Notifications ------------------------------------------------------------
-# Exactly one notification is on screen at a time:
-#   notify_open    closes whatever is shown and starts a new one (new id)
-#   notify_update  replaces the current one in place (same id)
-#   notify_close   removes it (also on exit, unless the run failed)
+NOTIFY_REQUESTED=0
 NOTIFY_ID=""
 NOTIFY_LEAVE=0
+
+notify_preflight() {
+  if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+    echo "❌ --notify: no desktop session bus (XDG_RUNTIME_DIR/DBUS_SESSION_BUS_ADDRESS unset)." >&2
+    exit 1
+  fi
+  if ! command -v notify-send >/dev/null 2>&1; then
+    echo "❌ --notify: notify-send is not installed (libnotify)." >&2
+    exit 1
+  fi
+  if ! command -v gdbus >/dev/null 2>&1; then
+    echo "❌ --notify: gdbus is not installed (glib), needed to dismiss notifications." >&2
+    exit 1
+  fi
+  if ! gdbus call --session --dest org.freedesktop.Notifications \
+      --object-path /org/freedesktop/Notifications \
+      --method org.freedesktop.Notifications.GetServerInformation >/dev/null 2>&1; then
+    echo "❌ --notify: no notification server answered on org.freedesktop.Notifications." >&2
+    exit 1
+  fi
+}
 
 _notify_send() {
   local urgency="$1" summary="$2" body="$3" expire="${4:-0}"
   echo ">> [${urgency}] ${summary}: ${body}"
   (( NOTIFY_ENABLED == 1 )) || return 0
+  local rc=0
   if [[ -n "${NOTIFY_ID}" ]]; then
     notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" -r "${NOTIFY_ID}" \
-      -i keyboard-rgb "${summary}" "${body}" >/dev/null 2>&1 || true
+      -i keyboard-rgb "${summary}" "${body}" >/dev/null 2>&1 || rc=$?
   else
     NOTIFY_ID=$(notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" -p \
-      -i keyboard-rgb "${summary}" "${body}" 2>/dev/null || true)
+      -i keyboard-rgb "${summary}" "${body}" 2>/dev/null) || rc=$?
     echo "   (notification ${NOTIFY_ID})"
+  fi
+  # A lost notification must not abort a half-flashed keyboard; say so and go on.
+  if (( rc != 0 )); then
+    echo "⚠️  notification failed (rc=${rc}); continuing. Progress stays on stdout." >&2
+    NOTIFY_ENABLED=0
   fi
 }
 
@@ -90,20 +110,22 @@ BUILD=true
 for arg in "$@"; do
   case "$arg" in
     --no-build) BUILD=false ;;
-    --no-notify) NOTIFY_ENABLED=0 ;;
+    --notify) NOTIFY_REQUESTED=1 ;;
+    --no-notify) NOTIFY_REQUESTED=0 ;;
   esac
 done
 
 BUILD_ARGS=()
 for arg in "$@"; do
   case "$arg" in
-    --no-build | --no-notify) ;;
+    --no-build | --notify | --no-notify) ;;
     *) BUILD_ARGS+=("$arg") ;;
   esac
 done
 
-if (( NOTIFY_ENABLED == 0 )); then
-  echo "ℹ️  desktop notifications unavailable (or --no-notify); progress is printed below."
+if (( NOTIFY_REQUESTED == 1 )); then
+  notify_preflight
+  NOTIFY_ENABLED=1
 fi
 
 # --- Build --------------------------------------------------------------------
