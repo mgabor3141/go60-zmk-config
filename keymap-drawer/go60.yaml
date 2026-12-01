@@ -397,9 +397,9 @@ layers:
   - RGB HUD
   - RGB BRD
   - RGB EFF
-  - {t: −, h: Ptr speed}
-  - {t: +, h: Ptr speed}
-  - {t: 1x, h: Ptr speed}
+  - ''
+  - ''
+  - ''
   - ''
   - ''
   - BOOT
