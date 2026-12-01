@@ -66,6 +66,14 @@ I use:
 
 ---
 
+### Lighting
+
+The left half's underglow carries a few hints: amber arrows and Home/End on the Nav layer, dim cyan on ESDF while Gaming is active, and a red thumb for Caps Word. Hints are drawn the moment the layer changes; they do not wait for an animation frame.
+
+Holding **Magic** shows the status picture while the layer is held: battery bars, the BLE profile pixels, USB state and one pixel per active layer. Releasing Magic takes it away again; there is no timer.
+
+The strip is lit whenever something wants it (hints, the held picture, or a user effect) and the keyboard is awake. On USB it stays lit indefinitely, since the keyboard never deep-sleeps while powered; on battery it goes dark after the idle timeout and the keyboard deep-sleeps after 15 minutes.
+
 ## Building and flashing
 
 ### Quick start
@@ -98,7 +106,7 @@ docker volume rm go60-zmk-src go60-build-cache
 
 ### Firmware fork
 
-This config pins reviewed commit [`6ed52f18`](https://github.com/mgabor3141/zmk/commit/6ed52f188ddd44d7ca5f44f9a430c4a12876eb50) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
+This config pins reviewed commit [`c45914b5`](https://github.com/mgabor3141/zmk/commit/c45914b5745de17b04dcc8dc8f7157c246f1ec81) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
 
 - A Go60 board definition ported to the Zephyr 4.1 board structure
 - The right-hand thumb pixel-lookup fix
