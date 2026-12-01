@@ -6,6 +6,11 @@ FIRMWARE="go60.uf2"
 TIMEOUT="${FLASH_TIMEOUT:-600}"
 APP_NAME="Go60"
 BOOTLOADER_HINT="hold Magic and tap the outer Shift key on that half"
+if (( TIMEOUT >= 60 )); then
+  WAIT_DESC="$((TIMEOUT / 60)) minutes"
+else
+  WAIT_DESC="${TIMEOUT} seconds"
+fi
 
 # --- Session bus --------------------------------------------------------------
 # Started over SSH, the desktop session bus is not inherited; notify-send,
@@ -35,6 +40,7 @@ _notify_send() {
   else
     NOTIFY_ID=$(notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" -p \
       -i keyboard-rgb "${summary}" "${body}" 2>/dev/null || true)
+      echo "   (notification ${NOTIFY_ID})"
   fi
 }
 
@@ -143,7 +149,7 @@ wait_and_flash() {
     echo "⌨️  $name half already in bootloader mode ($expected_label at $dev)"
   else
     notify_open critical "Go60: put the $name half in bootloader mode" \
-      "${BOOTLOADER_HINT} (or double-press its reset button). Waiting up to $((TIMEOUT / 60)) minutes."
+      "${BOOTLOADER_HINT} (or double-press its reset button). Waiting up to ${WAIT_DESC}."
     echo "⌨️  Put the $name half into bootloader mode now..."
 
     dev=""
@@ -160,7 +166,7 @@ wait_and_flash() {
         done
         echo "   Wrong device removed. Resuming wait for $expected_label..."
         notify_update critical "Go60: put the $name half in bootloader mode" \
-          "${BOOTLOADER_HINT} (or double-press its reset button). Waiting up to $((TIMEOUT / 60)) minutes."
+          "${BOOTLOADER_HINT} (or double-press its reset button). Waiting up to ${WAIT_DESC}."
       fi
 
       dev=$(find_dev_by_label "$expected_label")
