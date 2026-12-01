@@ -454,7 +454,7 @@ path.combo { stroke: #7f7f7f; }
 <g transform="translate(704, 32)" class="key keypos-6">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">Wrap</tspan><tspan x="0" dy="1.2em">&quot;&quot;</tspan>
+<tspan x="0" dy="-0.6em">KP</tspan><tspan x="0" dy="1.2em">NLCK</tspan>
 </text>
 </g>
 <g transform="translate(768, 32)" class="key keypos-7">

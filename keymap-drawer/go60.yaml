@@ -68,7 +68,7 @@ layers:
   - Wrap ()
   - ','
   - .
-  - Wrap ""
+  - KP NLCK
   - Wrap ''
   - F8
   - F9
