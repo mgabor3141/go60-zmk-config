@@ -86,7 +86,7 @@ I use:
 
 The build runs inside Docker using the official `zmkfirmware/zmk-build-arm:4.1` image. ZMK and its west modules are stored in the `go60-zmk-src` Docker volume, while build artifacts go in `go60-build-cache`. The first build fetches everything and takes roughly five minutes; subsequent builds recompile only what changed.
 
-Each build restores and deterministically prepares the conflicting Zephyr and external Cirque driver files, so reusing the source volume does not accumulate patches.
+The Cirque trackpad driver comes from the `nxtkb/cirque-input-module` fork through west, and the Go60 nodes use its `cirque,pinnacle2` compatible, so no build-time patching of the Zephyr or module trees is needed.
 
 ### Build cache
 
@@ -122,7 +122,7 @@ config/
 build.sh           # build in Docker and output go60.uf2
 flash.sh           # build and flash both halves via the USB bootloader
 Dockerfile         # build environment
-scripts/prepare-west-tree.sh # deterministic shared source preparation
+scripts/draw-keymap.sh      # regenerate the keymap diagram locally
 ```
 
 ## Keymap diagram generation

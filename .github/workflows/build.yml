@@ -26,8 +26,6 @@ jobs:
       - name: Export Zephyr CMake package
         working-directory: /zmk
         run: west zephyr-export
-      - name: Prepare Pinnacle sources
-        run: $GITHUB_WORKSPACE/config/scripts/prepare-west-tree.sh /zmk
       - name: Build LH
         working-directory: /zmk
         run: >
