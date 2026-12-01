@@ -373,7 +373,7 @@ layers:
   - $$mdi:skip-previous$$
   - $$mdi:play-pause$$
   - $$mdi:skip-next$$
-  - $$mdi:volume-mute$$
+  - '&mic_mute'
   - $$mdi:volume-minus$$
   - $$mdi:volume-plus$$
   - GLOBE
