@@ -429,6 +429,6 @@ layers:
   - ''
 combos:
 - p: [48, 49]
-  k: F13
+  k: '&mic_mute'
 - p: [0, 56]
   k: Gaming
