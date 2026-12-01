@@ -99,19 +99,27 @@ text.footer {
     paint-order: stroke;
 }
 
-/* styling for combo tap, and key hold/shifted label text */
-text.combo, text.hold, text.shifted {
+/* styling for combo tap, and key non-tap label text */
+text.combo, text.hold, text.shifted, text.left, text.right, text.tl, text.tr, text.bl, text.br {
     font-size: 11px;
 }
 
-text.hold {
+text.hold, text.bl, text.br {
     text-anchor: middle;
     dominant-baseline: auto;
 }
 
-text.shifted {
+text.shifted, text.tl, text.tr {
     text-anchor: middle;
     dominant-baseline: hanging;
+}
+
+text.left, text.tl, text.bl {
+    text-anchor: start;
+}
+
+text.right, text.tr, text.br {
+    text-anchor: end;
 }
 
 text.layer-activator {
@@ -119,7 +127,7 @@ text.layer-activator {
 }
 
 /* styling for hold/shifted label text in combo box */
-text.combo.hold, text.combo.shifted {
+text.combo.hold, text.combo.shifted, text.combo.left, text.combo.right {
     font-size: 8px;
 }
 
@@ -480,7 +488,7 @@ path.combo { stroke: #7f7f7f; }
 <g transform="translate(96, 128)" class="key keypos-13">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em" style="font-size: 75%">Ctl+Sft+</tspan><tspan x="0" dy="1.2em" style="font-size: 75%">P</tspan>
+<tspan x="0" dy="-0.6em">Ctl+</tspan><tspan x="0" dy="1.2em">Sft+P</tspan>
 </text>
 </g>
 <g transform="translate(160, 96)" class="key keypos-14">
@@ -502,7 +510,7 @@ path.combo { stroke: #7f7f7f; }
 <g transform="translate(352, 96)" class="key keypos-17">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">Pg↑</text>
-<text x="0" y="28" class="key hold"><tspan style="font-size: 67%">Ctl+ HOME</tspan></text>
+<text x="0" y="28" class="key hold"><tspan style="font-size: 75%">Ctl+HOME</tspan></text>
 </g>
 <g transform="translate(704, 96)" class="key keypos-18">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
@@ -603,7 +611,7 @@ path.combo { stroke: #7f7f7f; }
 <g transform="translate(96, 256)" class="key keypos-37">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em" style="font-size: 75%">Ctl+Sft+</tspan><tspan x="0" dy="1.2em" style="font-size: 75%">Z</tspan>
+<tspan x="0" dy="-0.6em">Ctl+</tspan><tspan x="0" dy="1.2em">Sft+Z</tspan>
 </text>
 </g>
 <g transform="translate(160, 224)" class="key keypos-38">
@@ -614,20 +622,16 @@ path.combo { stroke: #7f7f7f; }
 </g>
 <g transform="translate(224, 224)" class="key keypos-39">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">Meh+</tspan><tspan x="0" dy="1.2em">C</tspan>
-</text>
+<text x="0" y="0" class="key tap">Meh+C</text>
 </g>
 <g transform="translate(288, 224)" class="key keypos-40">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">Meh+</tspan><tspan x="0" dy="1.2em">V</tspan>
-</text>
+<text x="0" y="0" class="key tap">Meh+V</text>
 </g>
 <g transform="translate(352, 224)" class="key keypos-41">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">Pg↓</text>
-<text x="0" y="28" class="key hold"><tspan style="font-size: 75%">Ctl+ END</tspan></text>
+<text x="0" y="28" class="key hold"><tspan style="font-size: 86%">Ctl+END</tspan></text>
 </g>
 <g transform="translate(704, 224)" class="key keypos-42">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>

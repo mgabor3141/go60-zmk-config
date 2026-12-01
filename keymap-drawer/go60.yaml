@@ -1,3 +1,4 @@
+layout: {zmk_keyboard: go60}
 layers:
   Base:
   - {t: Esc, h: MAGIC}
@@ -61,7 +62,7 @@ layers:
   - ␣
   - $$mdi:backspace-outline$$
   Nav:
-  - Sft+ ESC
+  - Sft+ESC
   - Wrap []
   - '`'
   - Wrap ()
@@ -73,12 +74,12 @@ layers:
   - F9
   - F10
   - F11
-  - Sft+ TAB
-  - Ctl+Sft+ P
-  - Ctl+ LEFT
+  - Sft+TAB
+  - Ctl+Sft+P
+  - Ctl+LEFT
   - ↑
-  - Ctl+ RIGHT
-  - {t: Pg↑, h: Ctl+ HOME}
+  - Ctl+RIGHT
+  - {t: Pg↑, h: Ctl+HOME}
   - KP ×
   - KP 7
   - KP 8
@@ -98,11 +99,11 @@ layers:
   - KP +
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - Ctl+Sft+ Z
-  - Ctl+ RET
-  - Meh+ C
-  - Meh+ V
-  - {t: Pg↓, h: Ctl+ END}
+  - Ctl+Sft+Z
+  - Ctl+RET
+  - Meh+C
+  - Meh+V
+  - {t: Pg↓, h: Ctl+END}
   - ⇥
   - KP 1
   - KP 2
