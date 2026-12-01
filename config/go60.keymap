@@ -290,6 +290,15 @@
 / {
     behaviors {
 
+        /* Numpad 00: two taps of KP_0, no delay between them. */
+        kp_00: kp_00 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <0>;
+            wait-ms = <0>;
+            bindings = <&macro_tap> , <&kp KP_N0> , <&kp KP_N0>;
+        };
+
         caps_word_custom: caps_word_custom {
             compatible = "zmk,behavior-caps-word";
             #binding-cells = <0>;
@@ -404,7 +413,7 @@
              &kp LS(TAB)   &kp LC(LS(P))    &kp LC(LEFT)   &kp UP               &kp LC(RIGHT)       &TH_key LC(HOME) PG_UP        &kp KP_MULTIPLY        &kp KP_N7      &kp KP_N8   &kp KP_N9   &kp KP_MINUS   &kp F12
                   &trans   &kp HOME         &kp LEFT       &kp DOWN             &kp RIGHT           &kp END                       &kp KP_SLASH           &kp KP_N4      &kp KP_N5   &kp KP_N6   &kp KP_PLUS    &trans
                   &trans   &kp LC(LS(Z))    &kp LC(RET)    &kp LC(LS(LA(C)))    &kp LS(LC(LA(V)))   &TH_key LC(END) PG_DN         &kp TAB                &kp KP_N1      &kp KP_N2   &kp KP_N3   &kp KP_ENTER   &trans
-                                            &trans         &mkp MB4             &mkp MB5                                                                 &kp KP_N0      &kp KP_N0   &kp KP_DOT
+                                            &trans         &mkp MB4             &mkp MB5                                                                 &kp KP_N0      &kp_00      &kp KP_DOT
                                                                                                    &kp F14  &trans  &trans        &trans  &trans   &trans
             >;
         };
@@ -423,9 +432,9 @@
         layer_Function {
             bindings = <
                 &trans  &kp F1   &kp F2   &kp F3   &kp F4   &kp F5        &kp F6    &kp F7    &kp F8    &kp F9    &kp F10   &trans
-                &trans  &kp F11  &kp F12  &kp F13  &kp F14  &kp F15       &kp F16   &kp F17   &kp F18   &kp F19   &kp F20   &trans
+                &trans  &kp F13  &kp F14  &kp F15  &kp F16  &trans       &trans    &trans    &trans    &kp F11   &kp F12   &trans
+                &trans  &kp F17  &kp F18  &kp F19  &kp F20  &trans        &trans    &trans    &trans    &trans    &trans    &trans
                 &trans  &kp F21  &kp F22  &kp F23  &kp F24  &trans        &trans    &trans    &trans    &trans    &trans    &trans
-                &trans  &trans   &trans   &trans   &trans   &trans        &trans    &trans    &trans    &trans    &trans    &trans
                                  &trans   &trans   &trans                           &trans    &trans    &trans
                                           &trans   &trans   &trans       &trans     &trans    &trans
             >;
