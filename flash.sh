@@ -5,10 +5,11 @@ set -euo pipefail
 FIRMWARE="go60.uf2"
 TIMEOUT="${FLASH_TIMEOUT:-600}"
 APP_NAME="Go60"
+BOOTLOADER_HINT="hold Magic and tap the outer Shift key on that half"
 
-# --- Session bus (notifications, udisks) -------------------------------------
-# The script is often started over SSH, where these are not inherited. Without
-# them notify-send and udisksctl cannot reach the desktop session.
+# --- Session bus --------------------------------------------------------------
+# Started over SSH, the desktop session bus is not inherited; notify-send,
+# gdbus and udisksctl all need it.
 if [[ -z "${XDG_RUNTIME_DIR:-}" && -d "/run/user/$(id -u)" ]]; then
   export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 fi
@@ -16,19 +17,34 @@ if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" && -n "${XDG_RUNTIME_DIR:-}" && -S "${X
   export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 fi
 
-# --- Notifications ------------------------------------------------------------
+NOTIFY_ID=""
+
 # notify <urgency> <summary> <body> [expire-ms]
-# expire 0 keeps the notification on screen until dismissed. All calls replace
-# each other (same x-canonical tag) so the desktop shows one flashing status.
+# The first call claims a notification id, later calls replace it, and the trap
+# below closes it when the script ends, so the desktop shows one status line
+# rather than a pile of notifications.
 notify() {
   local urgency="$1" summary="$2" body="$3" expire="${4:-0}"
   echo ">> [${urgency}] ${summary}: ${body}"
-  if [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
-    notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" \
-      -h string:x-canonical-private-synchronous:go60-flash \
+  [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]] || return 0
+  if [[ -z "${NOTIFY_ID}" ]]; then
+    NOTIFY_ID=$(notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" -p \
+      -i keyboard-rgb "${summary}" "${body}" 2>/dev/null || true)
+  else
+    notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" -r "${NOTIFY_ID}" \
       -i keyboard-rgb "${summary}" "${body}" >/dev/null 2>&1 || true
   fi
 }
+
+close_notify() {
+  if [[ -n "${NOTIFY_ID:-}" && -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+    gdbus call --session --dest org.freedesktop.Notifications \
+      --object-path /org/freedesktop/Notifications \
+      --method org.freedesktop.Notifications.CloseNotification "${NOTIFY_ID}" \
+      >/dev/null 2>&1 || true
+  fi
+}
+trap close_notify EXIT INT TERM
 
 fail() {
   notify critical "Go60 flashing failed" "$1"
@@ -36,28 +52,22 @@ fail() {
   exit 1
 }
 
-# --- Parse flags --------------------------------------------------------------
+# --- Flags --------------------------------------------------------------------
 BUILD=true
 for arg in "$@"; do
-  if [[ "$arg" == "--no-build" ]]; then
-    BUILD=false
-  fi
+  [[ "$arg" == "--no-build" ]] && BUILD=false
 done
 
 BUILD_ARGS=()
 for arg in "$@"; do
-  if [[ "$arg" != "--no-build" ]]; then
-    BUILD_ARGS+=("$arg")
-  fi
+  [[ "$arg" != "--no-build" ]] && BUILD_ARGS+=("$arg")
 done
 
 # --- Build --------------------------------------------------------------------
 if $BUILD; then
-  notify normal "Go60: building firmware" "This takes about a minute; the flash prompt follows."
+  notify normal "Go60: building firmware" "About a minute; the flash prompt follows."
   echo "🔨 Building firmware..."
-  if ! ./build.sh "${BUILD_ARGS[@]}"; then
-    fail "Build failed."
-  fi
+  ./build.sh "${BUILD_ARGS[@]}" || fail "Build failed."
   [[ -f "$FIRMWARE" ]] || fail "Build reported success but $FIRMWARE is missing."
   echo "✅ Build complete: $FIRMWARE"
   echo
@@ -73,6 +83,35 @@ find_dev_by_label() {
   lsblk -o NAME,LABEL -rn 2>/dev/null | awk -v l="$1" '$2 == l { print "/dev/" $1; exit }'
 }
 
+# Write the UF2 into the bootloader's FAT. mtools is tried first because it
+# needs no mount and no polkit, which matters when this runs over SSH (a
+# udisks mount from an SSH session is not an "active" polkit subject).
+write_firmware() {
+  local dev="$1" label="$2"
+
+  if command -v mcopy >/dev/null 2>&1 && [[ -w "$dev" ]]; then
+    if mdir -i "$dev" :: >/dev/null 2>&1; then
+      echo "   Writing over $dev with mcopy (no mount)"
+      if mcopy -o -i "$dev" "$FIRMWARE" ::; then
+        echo "   ✓ wrote $FIRMWARE"
+        return 0
+      fi
+      echo "   mcopy failed; falling back to udisks mount"
+    else
+      echo "   mtools cannot read the FAT on $dev (permissions?); falling back to udisks"
+    fi
+  fi
+
+  echo "   Mounting with udisksctl..."
+  udisksctl mount -b "$dev" --no-user-interaction >/tmp/udisks-mount.log 2>&1 || true
+  local mountpoint="/run/media/$USER/$label"
+  if [[ ! -d "$mountpoint" ]]; then
+    fail "Could not mount $dev. udisks said: $(tail -n1 /tmp/udisks-mount.log 2>/dev/null || echo unknown). Either grant the user udisks rights with a polkit rule, or run the flash from a terminal in the desktop session."
+  fi
+  cp "$FIRMWARE" "$mountpoint/" || fail "Copying to $mountpoint failed."
+  echo "   ✓ copied to $mountpoint"
+}
+
 wait_and_flash() {
   local expected_label="$1"
   local wrong_label="$2"
@@ -85,7 +124,7 @@ wait_and_flash() {
     echo "⌨️  $name half already in bootloader mode ($expected_label at $dev)"
   else
     notify critical "Go60: put the $name half in bootloader mode" \
-      "Press the reset button twice on the $name half. Waiting up to $((TIMEOUT / 60)) minutes."
+      "${BOOTLOADER_HINT} (or double-press its reset button). Waiting up to $((TIMEOUT / 60)) minutes."
     echo "⌨️  Put the $name half into bootloader mode now..."
 
     dev=""
@@ -95,8 +134,7 @@ wait_and_flash() {
       wrong_dev=$(find_dev_by_label "$wrong_label")
       if [[ -n "$wrong_dev" ]]; then
         notify critical "Go60: wrong half connected" \
-          "Detected $wrong_label. Unplug it and put the $name half in bootloader mode."
-        echo ""
+          "Detected $wrong_label. Disconnect it and put the $name half in bootloader mode."
         echo "❌ Detected $wrong_label instead of $expected_label!"
         while [[ -n $(find_dev_by_label "$wrong_label") ]]; do
           sleep 1
@@ -105,9 +143,7 @@ wait_and_flash() {
       fi
 
       dev=$(find_dev_by_label "$expected_label")
-      if [[ -n "$dev" ]]; then
-        break
-      fi
+      [[ -n "$dev" ]] && break
 
       sleep 0.5
       elapsed=$(( elapsed + 1 ))
@@ -117,17 +153,11 @@ wait_and_flash() {
   fi
   echo "   Found $expected_label at $dev"
 
-  echo "   Mounting..."
-  udisksctl mount -b "$dev" --no-user-interaction >/dev/null 2>&1 || true
-  local mountpoint="/run/media/$USER/$expected_label"
-  [[ -d "$mountpoint" ]] || fail "Could not mount $dev (expected at $mountpoint)."
-
-  echo "   Copying $FIRMWARE → $mountpoint/"
-  cp "$FIRMWARE" "$mountpoint/" || fail "Copying to $mountpoint failed."
+  write_firmware "$dev" "$expected_label"
   sync
 
   echo "✅ $name half flashed!"
-  notify normal "Go60: $name half flashed" "Waiting for the device to disappear..."
+  notify normal "Go60: $name half flashed" "Waiting for the device to reboot..."
   echo "   Waiting for device to disconnect..."
   while [[ -n $(find_dev_by_label "$expected_label") ]]; do
     sleep 0.5
@@ -140,5 +170,5 @@ wait_and_flash() {
 wait_and_flash "GO60RHBOOT" "GO60LHBOOT" "right"
 wait_and_flash "GO60LHBOOT" "GO60RHBOOT" "left"
 
-notify normal "Go60: both halves flashed" "Unplug and replug if a half does not type, then enjoy."
+notify normal "Go60: both halves flashed" "New firmware is running. Type on both halves to confirm."
 echo "🎉 Done! Both halves flashed."
