@@ -68,6 +68,8 @@ I use:
 
 The right pad moves the pointer and the left pad scrolls; both are Cirque Pinnacle pads driven by [nxtkb’s cirque-input-module](https://github.com/nxtkb/cirque-input-module). A tap on the right pad is a left click.
 
+Taps are deliberately off: in relative mode the ASIC reports a tap as a held button, which latches a click while a finger rests on a pad (hit on hardware 2026-12-01), so pad clicks are not emitted. Clicks come from the Mouse layer.
+
 On the Magic layer, three keys adjust the pointer speed: slower, faster and reset to 1x. The speed is saved per endpoint (USB, and each BLE profile) in flash, so it survives reboots and follows the device you switch to. The range is 0.1x–4x around a 1x position of 50.
 
 ---
@@ -104,7 +106,7 @@ docker volume rm go60-zmk-src go60-build-cache
 
 ### Firmware fork
 
-This config pins reviewed commit [`6887b6f8`](https://github.com/mgabor3141/zmk/commit/6887b6f8559523ab305d36717405b2297902ed39) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
+This config pins reviewed commit [`714b15fb`](https://github.com/mgabor3141/zmk/commit/714b15fb7f3c4b62a55a2dfc3a7b7c6b10c1a7a1) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
 
 - A Go60 board definition ported to the Zephyr 4.1 board structure
 - The right-hand thumb pixel-lookup fix
