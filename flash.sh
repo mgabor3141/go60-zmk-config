@@ -6,6 +6,7 @@ FIRMWARE="go60.uf2"
 TIMEOUT="${FLASH_TIMEOUT:-600}"
 APP_NAME="Go60"
 BOOTLOADER_HINT="hold Magic and tap the outer Shift key on that half"
+
 if (( TIMEOUT >= 60 )); then
   WAIT_DESC="$((TIMEOUT / 60)) minutes"
 else
@@ -22,7 +23,15 @@ if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" && -n "${XDG_RUNTIME_DIR:-}" && -S "${X
   export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 fi
 
-# --- Notifications -------------------------------------------------------------
+# Notifications are a convenience, not a requirement. Without a session bus or
+# notify-send the script behaves like the old one: prompts on stdout, no
+# balloon. --no-notify forces that mode even when a session is reachable.
+NOTIFY_ENABLED=0
+if [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]] && command -v notify-send >/dev/null 2>&1; then
+  NOTIFY_ENABLED=1
+fi
+
+# --- Notifications ------------------------------------------------------------
 # Exactly one notification is on screen at a time:
 #   notify_open    closes whatever is shown and starts a new one (new id)
 #   notify_update  replaces the current one in place (same id)
@@ -33,19 +42,19 @@ NOTIFY_LEAVE=0
 _notify_send() {
   local urgency="$1" summary="$2" body="$3" expire="${4:-0}"
   echo ">> [${urgency}] ${summary}: ${body}"
-  [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]] || return 0
+  (( NOTIFY_ENABLED == 1 )) || return 0
   if [[ -n "${NOTIFY_ID}" ]]; then
     notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" -r "${NOTIFY_ID}" \
       -i keyboard-rgb "${summary}" "${body}" >/dev/null 2>&1 || true
   else
     NOTIFY_ID=$(notify-send -a "${APP_NAME}" -u "${urgency}" -t "${expire}" -p \
       -i keyboard-rgb "${summary}" "${body}" 2>/dev/null || true)
-      echo "   (notification ${NOTIFY_ID})"
+    echo "   (notification ${NOTIFY_ID})"
   fi
 }
 
 notify_close() {
-  if [[ -n "${NOTIFY_ID:-}" && -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+  if [[ -n "${NOTIFY_ID:-}" ]] && (( NOTIFY_ENABLED == 1 )) && command -v gdbus >/dev/null 2>&1; then
     gdbus call --session --dest org.freedesktop.Notifications \
       --object-path /org/freedesktop/Notifications \
       --method org.freedesktop.Notifications.CloseNotification "${NOTIFY_ID}" \
@@ -79,13 +88,23 @@ fail() {
 # --- Flags --------------------------------------------------------------------
 BUILD=true
 for arg in "$@"; do
-  [[ "$arg" == "--no-build" ]] && BUILD=false
+  case "$arg" in
+    --no-build) BUILD=false ;;
+    --no-notify) NOTIFY_ENABLED=0 ;;
+  esac
 done
 
 BUILD_ARGS=()
 for arg in "$@"; do
-  [[ "$arg" != "--no-build" ]] && BUILD_ARGS+=("$arg")
+  case "$arg" in
+    --no-build | --no-notify) ;;
+    *) BUILD_ARGS+=("$arg") ;;
+  esac
 done
+
+if (( NOTIFY_ENABLED == 0 )); then
+  echo "ℹ️  desktop notifications unavailable (or --no-notify); progress is printed below."
+fi
 
 # --- Build --------------------------------------------------------------------
 if $BUILD; then
@@ -108,11 +127,27 @@ find_dev_by_label() {
   lsblk -o NAME,LABEL -rn 2>/dev/null | awk -v l="$1" '$2 == l { print "/dev/" $1; exit }'
 }
 
-# Write the UF2 into the bootloader's FAT. mtools is tried first because it
-# needs no mount and no polkit, which matters when this runs over SSH (a
-# udisks mount from an SSH session is not an "active" polkit subject).
+# Mount point of a device that is already mounted (the desktop may have
+# automounted the bootloader volume); empty when it is not mounted.
+existing_mountpoint() {
+  lsblk -o LABEL,MOUNTPOINT -rn 2>/dev/null | awk -v l="$1" '$1 == l && $2 != "" { print $2; exit }'
+}
+
+# Write the UF2 into the bootloader's FAT, most portable option first:
+#   1. an already mounted volume (desktop automount)
+#   2. mtools, which needs no mount and no polkit
+#   3. udisks mount + cp (needs the desktop session when run over SSH)
 write_firmware() {
   local dev="$1" label="$2"
+  local mounted
+
+  mounted=$(existing_mountpoint "$label")
+  if [[ -n "$mounted" ]]; then
+    echo "   Copying to already mounted $mounted"
+    cp "$FIRMWARE" "$mounted/" || fail "Copying to $mounted failed."
+    echo "   ✓ copied to $mounted"
+    return 0
+  fi
 
   if command -v mcopy >/dev/null 2>&1 && [[ -w "$dev" ]]; then
     if mdir -i "$dev" :: >/dev/null 2>&1; then
@@ -127,11 +162,15 @@ write_firmware() {
     fi
   fi
 
+  if ! command -v udisksctl >/dev/null 2>&1; then
+    fail "No way to write to $dev: no mounted volume, no mcopy and no udisksctl. Mount it yourself and re-run, or install mtools."
+  fi
+
   echo "   Mounting with udisksctl..."
   udisksctl mount -b "$dev" --no-user-interaction >/tmp/udisks-mount.log 2>&1 || true
   local mountpoint="/run/media/$USER/$label"
   if [[ ! -d "$mountpoint" ]]; then
-    fail "Could not mount $dev. udisks said: $(tail -n1 /tmp/udisks-mount.log 2>/dev/null || echo unknown). Either run the flash in the desktop session (scripts/session-run.sh), or grant the user udisks rights with a polkit rule."
+    fail "Could not mount $dev. udisks said: $(tail -n1 /tmp/udisks-mount.log 2>/dev/null || echo unknown). Run the flash in the desktop session (scripts/session-run.sh), or grant the user udisks rights with a polkit rule."
   fi
   cp "$FIRMWARE" "$mountpoint/" || fail "Copying to $mountpoint failed."
   echo "   ✓ copied to $mountpoint"
