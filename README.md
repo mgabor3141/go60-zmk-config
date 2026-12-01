@@ -79,9 +79,14 @@ The strip is lit whenever something wants it (hints, the held picture, or a user
 ### Quick start
 
 ```bash
-./flash.sh             # build and flash both halves
-./flash.sh --no-build  # flash the existing go60.uf2
+./flash.sh                      # build and flash both halves
+./flash.sh --no-build           # flash the existing go60.uf2
+./flash.sh --notify             # same, with desktop notifications at each step
 ```
+
+Notifications are opt-in: with `--notify` the script shows one notification per half that it
+updates as it goes, and refuses to start when the desktop session cannot show one. Without it, the
+progress is printed to the terminal only.
 
 `flash.sh` builds the firmware and then walks through flashing each half. Put each side into bootloader mode when prompted; the script detects the USB drive automatically. If a half is already in bootloader mode, it skips the wait and flashes immediately.
 
