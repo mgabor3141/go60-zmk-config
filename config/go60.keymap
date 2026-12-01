@@ -472,7 +472,7 @@
 
         layer_Magic {
             bindings = <
-                      &none     &kp C_BRI_DN     &kp C_BRI_UP       &kp C_PREV         &kp C_PP       &kp C_NEXT          &mic_mute  &kp C_VOL_DN  &kp C_VOL_UP       &kp GLOBE  &none   &bt BT_CLR
+                      &none     &kp C_BRI_DN     &kp C_BRI_UP       &kp C_PREV         &kp C_PP       &kp C_NEXT          &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP       &kp GLOBE  &none   &bt BT_CLR
                       &none  &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG       &kp C_BRI_MIN  &kp C_BRI_DN  &kp C_BRI_UP  &kp C_BRI_AUTO  &none        &none
                 &bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF               &none         &none         &none           &none  &none  &bootloader
                      &sleep            &none            &bt_0            &bt_1            &bt_2            &bt_3               &none         &none         &none           &none  &none        &none
