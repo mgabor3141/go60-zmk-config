@@ -397,9 +397,9 @@ layers:
   - RGB HUD
   - RGB BRD
   - RGB EFF
-  - ''
-  - ''
-  - ''
+  - '&ptr_spd 0 0'
+  - '&ptr_spd 0 1'
+  - '&ptr_spd 0 2'
   - ''
   - ''
   - BOOT
