@@ -98,7 +98,7 @@ docker volume rm go60-zmk-src go60-build-cache
 
 ### Firmware fork
 
-This config pins reviewed commit [`b4e382a5`](https://github.com/mgabor3141/zmk/commit/b4e382a5e590a040f9614e4370e541cb603ccc69) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
+This config pins reviewed commit [`6ed52f18`](https://github.com/mgabor3141/zmk/commit/6ed52f188ddd44d7ca5f44f9a430c4a12876eb50) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
 
 - A Go60 board definition ported to the Zephyr 4.1 board structure
 - The right-hand thumb pixel-lookup fix
