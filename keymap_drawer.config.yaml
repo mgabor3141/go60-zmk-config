@@ -70,9 +70,6 @@ parse_config:
 
     # Name custom macros and actions by what they do.
     "&td_LAYER_Nav": "NAV"
-    "&ptr_spd TP_TARGET_POINTER TP_PREV": {t: "−", h: "Ptr speed"}
-    "&ptr_spd TP_TARGET_POINTER TP_NEXT": {t: "+", h: "Ptr speed"}
-    "&ptr_spd TP_TARGET_POINTER TP_RESET": {t: "1x", h: "Ptr speed"}
     "&function_layer": "Fn"
     "&gaming_toggle": "Gaming"
     "&cancel_held_key LCTRL": "Ctrl"

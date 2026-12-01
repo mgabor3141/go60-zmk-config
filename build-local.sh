@@ -35,6 +35,10 @@ echo "Running west update..." >&2
 west update --fetch-opt=--filter=tree:0 2>&1 | tail -5
 west zephyr-export 2>&1 | tail -2
 
+# Resolve the in-tree/external Pinnacle collision and disable GlideExtend.
+# The helper restores the affected files first, so persistent trees are safe.
+/config/scripts/prepare-west-tree.sh /zmk
+
 build_half() {
   local board=$1
   echo "=== Building $board ===" >&2

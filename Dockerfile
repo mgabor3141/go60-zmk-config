@@ -5,7 +5,7 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 COPY --chmod=755 <<'ENTRYPOINT' /bin/entrypoint.sh
 #!/bin/bash
 set -euo pipefail
-: "${REVISION:=714b15fb7f3c4b62a55a2dfc3a7b7c6b10c1a7a1}"
+: "${REVISION:=b4e382a5e590a040f9614e4370e541cb603ccc69}"
 
 cd /zmk
 
@@ -27,6 +27,10 @@ fi
 echo "Running west update..." >&2
 west update --fetch-opt=--filter=tree:0 2>&1 | tail -5
 west zephyr-export 2>&1 | tail -2
+
+# Resolve the in-tree/external Pinnacle collision and disable GlideExtend.
+# The helper restores the affected files first, so persistent volumes are safe.
+/config/scripts/prepare-west-tree.sh /zmk
 
 build_half() {
   local board=$1

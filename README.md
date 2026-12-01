@@ -64,14 +64,6 @@ I use:
 - Semicolon and colon are swapped; I do not program in languages that mandate semicolons.
 - Mouse 4 and 5 are mapped to the outer reach keys on the base layer. Pressing both is a global microphone mute.
 
-### Trackpads
-
-The right pad moves the pointer and the left pad scrolls; both are Cirque Pinnacle pads driven by [nxtkb’s cirque-input-module](https://github.com/nxtkb/cirque-input-module). A tap on the right pad is a left click.
-
-Taps are deliberately off: in relative mode the ASIC reports a tap as a held button, which latches a click while a finger rests on a pad (hit on hardware 2026-12-01), so pad clicks are not emitted. Clicks come from the Mouse layer.
-
-On the Magic layer, three keys adjust the pointer speed: slower, faster and reset to 1x. The speed is saved per endpoint (USB, and each BLE profile) in flash, so it survives reboots and follows the device you switch to. The range is 0.1x–4x around a 1x position of 50.
-
 ---
 
 ## Building and flashing
@@ -94,7 +86,7 @@ On the Magic layer, three keys adjust the pointer speed: slower, faster and rese
 
 The build runs inside Docker using the official `zmkfirmware/zmk-build-arm:4.1` image. ZMK and its west modules are stored in the `go60-zmk-src` Docker volume, while build artifacts go in `go60-build-cache`. The first build fetches everything and takes roughly five minutes; subsequent builds recompile only what changed.
 
-The Cirque trackpad driver comes from the `nxtkb/cirque-input-module` fork through west, and the Go60 nodes use its `cirque,pinnacle2` compatible, so no build-time patching of the Zephyr or module trees is needed.
+Each build restores and deterministically prepares the conflicting Zephyr and external Cirque driver files, so reusing the source volume does not accumulate patches.
 
 ### Build cache
 
@@ -106,11 +98,11 @@ docker volume rm go60-zmk-src go60-build-cache
 
 ### Firmware fork
 
-This config pins reviewed commit [`714b15fb`](https://github.com/mgabor3141/zmk/commit/714b15fb7f3c4b62a55a2dfc3a7b7c6b10c1a7a1) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
+This config pins reviewed commit [`b4e382a5`](https://github.com/mgabor3141/zmk/commit/b4e382a5e590a040f9614e4370e541cb603ccc69) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
 
 - A Go60 board definition ported to the Zephyr 4.1 board structure
 - The right-hand thumb pixel-lookup fix
-- [nxtkb’s cirque-input-module](https://github.com/nxtkb/cirque-input-module), a fork of petejohanson’s driver with Z-min filtering plus runtime pointer and scroll speed, hold-to-scroll and absolute-data-mode gestures; Zephyr 4.1’s built-in driver has none of these
+- [petejohanson’s cirque-input-module](https://github.com/petejohanson/cirque-input-module) for trackpad Z-min filtering, which Zephyr 4.1’s built-in driver lacks
 - Per-endpoint HID report remapping (`&endpoint_os`), so one keymap works on Linux and macOS
 - Per-endpoint default layer (`&default_layer`), persisted in flash
 - Per-key RGB underglow layer indicators and a BLE/battery status overlay
@@ -130,7 +122,7 @@ config/
 build.sh           # build in Docker and output go60.uf2
 flash.sh           # build and flash both halves via the USB bootloader
 Dockerfile         # build environment
-scripts/draw-keymap.sh      # regenerate the keymap diagram locally
+scripts/prepare-west-tree.sh # deterministic shared source preparation
 ```
 
 ## Keymap diagram generation

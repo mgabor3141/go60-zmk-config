@@ -112,15 +112,6 @@
 #define LAYER_Mouse 5
 #define LAYER_Magic 6
 
-/* nxtkb/cirque-input-module: &ptr_spd targets and actions */
-#define TP_TARGET_POINTER 0
-#define TP_TARGET_SCROLL 1
-#define TP_PREV 0
-#define TP_NEXT 1
-#define TP_RESET 2
-#define TP_FINE_PREV 3
-#define TP_FINE_NEXT 4
-
 /* Generated input processors */
 / {
     input_processors {
@@ -129,26 +120,6 @@
             #input-processor-cells = <0>;
             type = <INPUT_EV_KEY>;
             map = <INPUT_BTN_0 INPUT_BTN_1>;
-        };
-
-        /* Runtime pointer speed for the right trackpad; the speed itself is
-         * changed with &ptr_spd on the Magic layer and saved per endpoint. */
-        ptr_speed: ptr_speed {
-            compatible = "zmk,input-processor-pointer-speed";
-            #input-processor-cells = <2>;
-            track-remainders;
-            one-x-multiplier = <1>;
-            one-x-divisor = <1>;
-            min-percent = <10>;
-            max-percent = <400>;
-            initial-speed-position = <50>;
-        };
-    };
-
-    behaviors {
-        ptr_spd: pointing_speed {
-            compatible = "zmk,behavior-pointing-speed";
-            #binding-cells = <2>;
         };
     };
 };
@@ -159,7 +130,7 @@
 };
 
 &cirque_rh_listener {
-    input-processors = <&ptr_speed 0 0>, <&zip_temp_layer LAYER_Mouse 150>;
+    input-processors = <&zip_temp_layer LAYER_Mouse 150>;
     layer_Symbol {
         layers = <LAYER_Symbol>;
         input-processors = <&zip_click_to_right_click_mapper>, <&zip_temp_layer LAYER_Mouse 50>;
@@ -495,7 +466,7 @@
             bindings = <
                       &none     &kp C_BRI_DN     &kp C_BRI_UP       &kp C_PREV         &kp C_PP       &kp C_NEXT          &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP       &kp GLOBE  &none   &bt BT_CLR
                       &none  &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG       &kp C_BRI_MIN  &kp C_BRI_DN  &kp C_BRI_UP  &kp C_BRI_AUTO  &none        &none
-                &bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF   &ptr_spd TP_TARGET_POINTER TP_PREV  &ptr_spd TP_TARGET_POINTER TP_NEXT  &ptr_spd TP_TARGET_POINTER TP_RESET  &none  &none  &bootloader
+                &bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF               &none         &none         &none           &none  &none  &bootloader
                      &sleep            &none            &bt_0            &bt_1            &bt_2            &bt_3               &none         &none         &none           &none  &none        &none
                                                  &out OUT_USB            &none            &none                                              &none         &none  &bt BT_CLR_ALL
                                                                                    &trans  &trans  &trans              &none  &none  &none
