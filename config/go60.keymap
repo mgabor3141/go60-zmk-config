@@ -30,16 +30,6 @@
     };
 };
 
-/* Tap-dance: tap/hold = momentary layer, double-tap = toggle lock.
- * Single tap also unlocks because mo_lock is a locking behavior. */
-#define ZMK_TD_LAYER(name, momentary_behavior, toggle_behavior) \
-    name: name { \
-        compatible = "zmk,behavior-tap-dance"; \
-        #binding-cells = <0>; \
-        tapping-term-ms = <200>; \
-        bindings = <&momentary_behavior>, <&toggle_behavior>; \
-    };
-
 /* Key positions */
 
 #define POS_LH_C6R1 0
@@ -233,15 +223,6 @@
                 , <&mo_lock LAYER_Nav>;
         };
 
-        nav_toggle: nav_toggle {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            tap-ms = <0>;
-            wait-ms = <0>;
-            bindings = <&kp K_CANCEL>
-                , <&tog LAYER_Nav>;
-        };
-
         function_layer: function_layer {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -317,7 +298,17 @@
 
         // Layer tap dance behaviors
 
-        ZMK_TD_LAYER(td_LAYER_Nav, nav_momentary, nav_toggle)
+        /* Nav: a plain hold-tap, so the layer is active from the first
+         * millisecond. hold-while-undecided takes it back if the key was a tap
+         * with nothing else pressed; a used hold keeps it until release. */
+        nav_hold: nav_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&nav_momentary>, <&none>;
+            flavor = "hold-preferred";
+            hold-while-undecided;
+        };
 
         TH_magic: TH_magic {
             compatible = "zmk,behavior-hold-tap";
@@ -403,7 +394,7 @@
              &bsk LSHFT LSHFT   &kp A    &kp S       &kp D      &kp F     &kp G         &kp H     &kp J      &kp K      &kp L     &kp SEMI    &bsk RSHFT RSHFT
                      &kp LALT   &kp Z    &kp X       &kp C      &kp V     &kp B         &kp N     &kp M      &kp COMMA  &kp DOT   &kp FSLH    &caps_word_custom
                                              &kp SPACE   &kp BSPC   &kp DEL                           &kp LEFT   &kp RIGHT  &kp F15
-                                       &kp LGUI    &TH_mod LCTRL RET   &td_LAYER_Nav        &sl LAYER_Symbol   &kp SPACE  &kp BSPC
+                                       &kp LGUI    &TH_mod LCTRL RET   &nav_hold LAYER_Nav LAYER_Base        &sl LAYER_Symbol   &kp SPACE  &kp BSPC
             >;
         };
 
