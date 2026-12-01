@@ -111,7 +111,7 @@ docker volume rm go60-zmk-src go60-build-cache
 
 ### Firmware fork
 
-This config pins reviewed commit [`09f61544`](https://github.com/mgabor3141/zmk/commit/09f6154464650fd8ec1f1123035ec9a7dc68bf7c) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
+This config pins reviewed commit [`49ae1730`](https://github.com/mgabor3141/zmk/commit/49ae17308a594c0df5923c5761deea09f78b48d2) from [mgabor3141/zmk:go60-main](https://github.com/mgabor3141/zmk/tree/go60-main), a minimal fork of upstream `zmkfirmware/zmk:main` on Zephyr 4.1. It adds:
 
 - A Go60 board definition ported to the Zephyr 4.1 board structure
 - The right-hand thumb pixel-lookup fix
@@ -119,6 +119,7 @@ This config pins reviewed commit [`09f61544`](https://github.com/mgabor3141/zmk/
 - Per-endpoint HID report remapping (`&endpoint_os`), so one keymap works on Linux and macOS
 - Per-endpoint default layer (`&default_layer`), persisted in flash
 - Per-key RGB underglow layer indicators and a BLE/battery status overlay
+- Layer state pushed to the split peripheral, so the right half can show per-key RGB layer hints too
 - Bootloader-reset fixes for the Go60
 
 The pin appears in `build.sh`, `Dockerfile`, `build.bat` and `.github/workflows/build.yml`; bump all four together.
