@@ -337,13 +337,12 @@
             bindings = <&macro_tap> , <&kp ESC>;
         };
 
-        /* ESC / Magic. The term is long enough that an ordinary ESC press never
-         * turns into a hold and loses the escape; no quick-tap, so a double tap
-         * is two escapes rather than an instant hold. */
+        /* ESC / Magic. No quick-tap: a fast double escape stays two escapes
+         * instead of becoming an instant hold. */
         TH_magic: TH_magic {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <200>;
             bindings = <&magic_layer>, <&esc_tap>;
         };
 
@@ -468,7 +467,7 @@
                          &kp LSHFT  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
                           &kp LALT  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
                                               &kp LCTRL  &trans    &trans                            &trans  &trans  &trans
-                                                       &kp SEMI   &kp RET   &kp SQT           &trans  &trans  &trans
+                                                       &kp LBKT   &kp LCTRL &kp RBKT          &trans  &trans  &trans
             >;
         };
 
