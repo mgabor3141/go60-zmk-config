@@ -466,7 +466,7 @@
                            &kp TAB  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
                          &kp LSHFT  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
                           &kp LALT  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
-                                              &kp LCTRL  &trans    &trans                            &trans  &trans  &trans
+                                              &kp RET    &trans    &trans                            &trans  &trans  &trans
                                                        &kp LBKT   &kp LCTRL &kp RBKT          &trans  &trans  &trans
             >;
         };
