@@ -403,7 +403,7 @@ layers:
   - ''
   - ''
   - BOOT
-  - $$mdi:power-sleep$$
+  - SLEEP
   - ''
   - BT 0
   - BT 1
