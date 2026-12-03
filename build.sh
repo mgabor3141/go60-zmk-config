@@ -3,7 +3,7 @@
 set -euo pipefail
 
 IMAGE=go60-zmk-config-docker
-REVISION="${1:-93c6715f6c95f455b9e61b6f1d011c66fe2595f8}"
+REVISION="${1:-d799ef776422d0f59a567b5280a3b8b596e8fbfc}"
 
 docker build -t "$IMAGE" .
 docker run --rm \
