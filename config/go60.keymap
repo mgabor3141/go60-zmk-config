@@ -98,9 +98,10 @@
 #define LAYER_Nav 1
 #define LAYER_Symbol 2
 #define LAYER_Function 3
-#define LAYER_Gaming 4
-#define LAYER_Mouse 5
-#define LAYER_Magic 6
+#define LAYER_Clean 4
+#define LAYER_Gaming 5
+#define LAYER_Mouse 6
+#define LAYER_Magic 7
 
 /* Generated input processors */
 / {
@@ -237,13 +238,11 @@
                 , <&mo LAYER_Function>;
         };
 
-        gaming_toggle: gaming_toggle {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            tap-ms = <0>;
-            wait-ms = <0>;
-            bindings = <&kp K_CANCEL>
-                , <&tog LAYER_Gaming>;
+        /* Gaming layers: param 0 = back to base / return to the last one used,
+         * otherwise select that layer and remember it. */
+        gaming_switch: gaming_switch {
+            compatible = "zmk,behavior-gaming-switch";
+            #binding-cells = <1>;
         };
 
         back_to_desktop: back_to_desktop {
@@ -404,7 +403,7 @@
         combo_to_gaming {
             timeout-ms = <50>;
             key-positions = <POS_LH_C6R1 POS_LH_T3>;
-            bindings = <&gaming_toggle>;
+            bindings = <&gaming_switch 0>;
         };
     };
 };
@@ -449,7 +448,7 @@
         layer_Function {
             bindings = <
                 &trans  &kp F1   &kp F2   &kp F3   &kp F4   &kp F5        &kp F6    &kp F7    &kp F8    &kp F9    &kp F10   &trans
-                &trans  &kp F13  &kp F14  &kp F15  &kp F16  &trans       &trans    &trans    &trans    &kp F11   &kp F12   &trans
+                &trans  &kp F13  &kp F14  &kp F15  &kp F16  &trans       &gaming_switch LAYER_Clean  &gaming_switch LAYER_Gaming  &trans    &kp F11   &kp F12   &trans
                 &trans  &kp F17  &kp F18  &kp F19  &kp F20  &trans        &trans    &trans    &trans    &trans    &trans    &trans
                 &trans  &kp F21  &kp F22  &trans   &trans   &trans        &trans    &trans    &trans    &trans    &trans    &trans
                                  &trans   &trans   &trans                           &trans    &trans    &trans
@@ -457,7 +456,7 @@
             >;
         };
 
-        layer_Gaming {
+        layer_Clean {
             bindings = <
                            &kp ESC  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
                            &kp TAB  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
@@ -465,6 +464,20 @@
                           &kp LALT  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
                                               &kp RET    &trans    &trans                            &trans  &trans  &trans
                                                        &kp LBKT   &kp LCTRL &kp RBKT          &trans  &trans  &trans
+            >;
+        };
+
+        /* Gaming: the same shape as Clean, but the left letter rows are shifted
+         * one key to the right (Q wraps to the T key at the end), so the hand
+         * sits on ESDF and the game still sees W A S D. */
+        layer_Gaming {
+            bindings = <
+                           &kp ESC  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+                           &kp TAB  &kp T     &kp Q      &kp W     &kp E    &kp R             &trans  &trans  &trans  &trans  &trans  &trans
+                         &kp LSHFT  &kp G     &kp A      &kp S     &kp D    &kp F             &trans  &trans  &trans  &trans  &trans  &trans
+                         &kp LCTRL  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &kp UP   &trans  &trans  &trans
+                                              &kp RET    &trans    &trans                            &kp LEFT   &kp DOWN   &kp RIGHT
+                                                       &kp LALT   &kp SPACE  &kp RBKT          &trans  &kp RET  &trans
             >;
         };
 
