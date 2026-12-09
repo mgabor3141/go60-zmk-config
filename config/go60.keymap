@@ -475,7 +475,7 @@
                            &kp ESC  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
                            &kp TAB  &kp T     &kp Q      &kp W     &kp E    &kp R             &trans  &trans  &trans  &trans  &trans  &trans
                          &kp LSHFT  &kp G     &kp A      &kp S     &kp D    &kp F             &trans  &trans  &trans  &trans  &trans  &trans
-                         &kp LCTRL  &trans    &trans     &trans    &trans  &trans            &trans  &trans  &kp UP   &trans  &trans  &trans
+                         &kp LCTRL  &kp B     &kp Z      &kp X     &kp C    &kp V             &trans  &trans  &kp UP   &trans  &trans  &trans
                                               &kp RET    &trans    &trans                            &kp LEFT   &kp DOWN   &kp RIGHT
                                                        &kp LALT   &kp SPACE  &kp RBKT          &trans  &kp RET  &trans
             >;
