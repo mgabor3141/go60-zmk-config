@@ -68,12 +68,12 @@ layers:
   - Wrap ()
   - ','
   - .
+  - {t: ▽, type: trans}
   - KP NLCK
-  - Wrap ''
-  - F8
-  - F9
-  - F10
-  - F11
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - Sft+TAB
   - Ctl+Sft+P
   - Ctl+LEFT
@@ -85,7 +85,7 @@ layers:
   - KP 8
   - KP 9
   - KP −
-  - F12
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - HOME
   - ←
