@@ -5,7 +5,7 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 COPY --chmod=755 <<'ENTRYPOINT' /bin/entrypoint.sh
 #!/bin/bash
 set -euo pipefail
-: "${REVISION:=4781439d19e6bc308e21ad0445932bff71dafeee}"
+: "${REVISION:=e88c06cb3eb0e652df599312c5327b3008dd3533}"
 
 cd /zmk
 
