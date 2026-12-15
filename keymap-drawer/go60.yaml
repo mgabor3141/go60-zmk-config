@@ -48,7 +48,7 @@ layers:
   - ','
   - .
   - /
-  - Caps Word
+  - '&caps_word_lock'
   - ␣
   - $$mdi:backspace-outline$$
   - $$mdi:delete-outline$$
@@ -202,8 +202,8 @@ layers:
   - F15
   - F16
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '&gaming_switch 4'
+  - '&gaming_switch 5'
   - {t: ▽, type: trans}
   - F11
   - F12
@@ -223,8 +223,6 @@ layers:
   - {t: ▽, type: trans}
   - F21
   - F22
-  - F23
-  - F24
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -244,7 +242,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  Gaming:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Clean:
   - ESC
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -304,6 +304,67 @@ layers:
   - ']'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Gaming:
+  - ESC
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ⇥
+  - T
+  - Q
+  - W
+  - E
+  - R
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - LSHFT
+  - G
+  - A
+  - S
+  - D
+  - F
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - LCTRL
+  - B
+  - Z
+  - X
+  - C
+  - V
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ↑
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ↵
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ←
+  - ↓
+  - →
+  - LALT
+  - ␣
+  - ']'
+  - {t: ▽, type: trans}
+  - ↵
   - {t: ▽, type: trans}
   Mouse:
   - {t: ▽, type: trans}
@@ -397,11 +458,11 @@ layers:
   - RGB HUD
   - RGB BRD
   - RGB EFF
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
+  - INSERT
+  - PSCRN
+  - PAUSE BREAK
+  - SLCK
+  - APP
   - BOOT
   - SLEEP
   - ''
@@ -431,4 +492,4 @@ combos:
 - p: [48, 49]
   k: '&mic_mute'
 - p: [0, 56]
-  k: Gaming
+  k: '&gaming_switch'
