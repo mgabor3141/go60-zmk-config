@@ -107,18 +107,20 @@ fail() {
 
 # --- Flags --------------------------------------------------------------------
 BUILD=true
+HALVES=("right" "left")
 for arg in "$@"; do
   case "$arg" in
     --no-build) BUILD=false ;;
     --notify) NOTIFY_REQUESTED=1 ;;
     --no-notify) NOTIFY_REQUESTED=0 ;;
+    --right | --left) HALVES=("${arg#--}") ;;
   esac
 done
 
 BUILD_ARGS=()
 for arg in "$@"; do
   case "$arg" in
-    --no-build | --notify | --no-notify) ;;
+    --no-build | --notify | --no-notify | --right | --left) ;;
     *) BUILD_ARGS+=("$arg") ;;
   esac
 done
@@ -257,7 +259,17 @@ wait_and_flash() {
 }
 
 # --- Main ---------------------------------------------------------------------
-wait_and_flash "GO60RHBOOT" "GO60LHBOOT" "right"
-wait_and_flash "GO60LHBOOT" "GO60RHBOOT" "left"
+# --right or --left flashes a single half, which is what you want when one of them
+# took the update and the other did not.
+if [[ " ${HALVES[*]} " == *" right "* ]]; then
+  wait_and_flash "GO60RHBOOT" "GO60LHBOOT" "right"
+fi
+if [[ " ${HALVES[*]} " == *" left "* ]]; then
+  wait_and_flash "GO60LHBOOT" "GO60RHBOOT" "left"
+fi
 
-echo "🎉 Done! Both halves flashed."
+if (( ${#HALVES[@]} == 1 )); then
+  echo "🎉 Done! The ${HALVES[0]} half is flashed."
+else
+  echo "🎉 Done! Both halves flashed."
+fi
