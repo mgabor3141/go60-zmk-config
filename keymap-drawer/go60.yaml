@@ -434,11 +434,11 @@ layers:
   - $$mdi:skip-previous$$
   - $$mdi:play-pause$$
   - $$mdi:skip-next$$
-  - $$mdi:volume-mute$$
-  - $$mdi:volume-minus$$
-  - $$mdi:volume-plus$$
+  - PSCRN
+  - SLCK
+  - PAUSE BREAK
   - GLOBE
-  - ''
+  - BRI MIN
   - BT CLR
   - ''
   - RGB SPI
@@ -446,7 +446,7 @@ layers:
   - RGB HUI
   - RGB BRI
   - RGB TOG
-  - BRI MIN
+  - INSERT
   - BRI DN
   - BRI UP
   - BRI AUTO
@@ -458,11 +458,11 @@ layers:
   - RGB HUD
   - RGB BRD
   - RGB EFF
-  - INSERT
-  - PSCRN
-  - PAUSE BREAK
-  - SLCK
-  - APP
+  - $$mdi:volume-mute$$
+  - $$mdi:volume-minus$$
+  - $$mdi:volume-plus$$
+  - ''
+  - ''
   - BOOT
   - SLEEP
   - ''
@@ -475,13 +475,13 @@ layers:
   - ''
   - ''
   - ''
-  - ''
+  - BT CLR ALL
   - $$mdi:usb$$
   - ''
   - ''
   - ''
   - ''
-  - BT CLR ALL
+  - APP
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
