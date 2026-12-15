@@ -446,31 +446,33 @@ path.combo { stroke: #7f7f7f; }
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">.</text>
 </g>
-<g transform="translate(704, 32)" class="key trans keypos-6">
-<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>
-<text x="0" y="0" class="key trans tap">▽</text>
-</g>
-<g transform="translate(768, 32)" class="key keypos-7">
+<g transform="translate(704, 32)" class="key keypos-6">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">
 <tspan x="0" dy="-0.6em">KP</tspan><tspan x="0" dy="1.2em">NLCK</tspan>
 </text>
 </g>
-<g transform="translate(832, 32)" class="key trans keypos-8">
-<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>
-<text x="0" y="0" class="key trans tap">▽</text>
+<g transform="translate(768, 32)" class="key keypos-7">
+<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-0.6em">Wrap</tspan><tspan x="0" dy="1.2em">&#x27;&#x27;</tspan>
+</text>
 </g>
-<g transform="translate(896, 32)" class="key trans keypos-9">
-<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>
-<text x="0" y="0" class="key trans tap">▽</text>
+<g transform="translate(832, 32)" class="key keypos-8">
+<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">F8</text>
 </g>
-<g transform="translate(960, 64)" class="key trans keypos-10">
-<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>
-<text x="0" y="0" class="key trans tap">▽</text>
+<g transform="translate(896, 32)" class="key keypos-9">
+<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">F9</text>
 </g>
-<g transform="translate(1024, 64)" class="key trans keypos-11">
-<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>
-<text x="0" y="0" class="key trans tap">▽</text>
+<g transform="translate(960, 64)" class="key keypos-10">
+<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">F10</text>
+</g>
+<g transform="translate(1024, 64)" class="key keypos-11">
+<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">F11</text>
 </g>
 <g transform="translate(32, 128)" class="key keypos-12">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
@@ -535,9 +537,9 @@ path.combo { stroke: #7f7f7f; }
 <tspan x="0" dy="-0.6em">KP</tspan><tspan x="0" dy="1.2em">−</tspan>
 </text>
 </g>
-<g transform="translate(1024, 128)" class="key trans keypos-23">
-<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>
-<text x="0" y="0" class="key trans tap">▽</text>
+<g transform="translate(1024, 128)" class="key keypos-23">
+<rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">F12</text>
 </g>
 <g transform="translate(32, 192)" class="key trans keypos-24">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>
@@ -1975,17 +1977,15 @@ path.combo { stroke: #7f7f7f; }
 </g>
 <g transform="translate(704, 32)" class="key keypos-6">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">PSCRN</text>
+<use href="#mdi:volume-mute" xlink:href="#mdi:volume-mute" x="-10" y="-10" height="20" width="20.0" class="key tap glyph mdi:volume-mute"/>
 </g>
 <g transform="translate(768, 32)" class="key keypos-7">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">SLCK</text>
+<use href="#mdi:volume-minus" xlink:href="#mdi:volume-minus" x="-10" y="-10" height="20" width="20.0" class="key tap glyph mdi:volume-minus"/>
 </g>
 <g transform="translate(832, 32)" class="key keypos-8">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">PAUSE</tspan><tspan x="0" dy="1.2em">BREAK</tspan>
-</text>
+<use href="#mdi:volume-plus" xlink:href="#mdi:volume-plus" x="-10" y="-10" height="20" width="20.0" class="key tap glyph mdi:volume-plus"/>
 </g>
 <g transform="translate(896, 32)" class="key keypos-9">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
@@ -1993,9 +1993,6 @@ path.combo { stroke: #7f7f7f; }
 </g>
 <g transform="translate(960, 64)" class="key keypos-10">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">BRI</tspan><tspan x="0" dy="1.2em">MIN</tspan>
-</text>
 </g>
 <g transform="translate(1024, 64)" class="key keypos-11">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
@@ -2038,7 +2035,9 @@ path.combo { stroke: #7f7f7f; }
 </g>
 <g transform="translate(704, 96)" class="key keypos-18">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">INSERT</text>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-0.6em">BRI</tspan><tspan x="0" dy="1.2em">MIN</tspan>
+</text>
 </g>
 <g transform="translate(768, 96)" class="key keypos-19">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
@@ -2100,21 +2099,25 @@ path.combo { stroke: #7f7f7f; }
 </g>
 <g transform="translate(704, 160)" class="key keypos-30">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<use href="#mdi:volume-mute" xlink:href="#mdi:volume-mute" x="-10" y="-10" height="20" width="20.0" class="key tap glyph mdi:volume-mute"/>
+<text x="0" y="0" class="key tap">INSERT</text>
 </g>
 <g transform="translate(768, 160)" class="key keypos-31">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<use href="#mdi:volume-minus" xlink:href="#mdi:volume-minus" x="-10" y="-10" height="20" width="20.0" class="key tap glyph mdi:volume-minus"/>
+<text x="0" y="0" class="key tap">PSCRN</text>
 </g>
 <g transform="translate(832, 160)" class="key keypos-32">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<use href="#mdi:volume-plus" xlink:href="#mdi:volume-plus" x="-10" y="-10" height="20" width="20.0" class="key tap glyph mdi:volume-plus"/>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-0.6em">PAUSE</tspan><tspan x="0" dy="1.2em">BREAK</tspan>
+</text>
 </g>
 <g transform="translate(896, 160)" class="key keypos-33">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">SLCK</text>
 </g>
 <g transform="translate(960, 192)" class="key keypos-34">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
+<text x="0" y="0" class="key tap">APP</text>
 </g>
 <g transform="translate(1024, 192)" class="key keypos-35">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
@@ -2168,9 +2171,6 @@ path.combo { stroke: #7f7f7f; }
 </g>
 <g transform="translate(1024, 256)" class="key keypos-47">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-1.2em">BT</tspan><tspan x="0" dy="1.2em">CLR</tspan><tspan x="0" dy="1.2em">ALL</tspan>
-</text>
 </g>
 <g transform="translate(160, 288)" class="key keypos-48">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
@@ -2190,7 +2190,9 @@ path.combo { stroke: #7f7f7f; }
 </g>
 <g transform="translate(896, 288)" class="key keypos-53">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
-<text x="0" y="0" class="key tap">APP</text>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-1.2em">BT</tspan><tspan x="0" dy="1.2em">CLR</tspan><tspan x="0" dy="1.2em">ALL</tspan>
+</text>
 </g>
 <g transform="translate(357, 301) rotate(12.5)" class="key trans keypos-54">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key trans"/>

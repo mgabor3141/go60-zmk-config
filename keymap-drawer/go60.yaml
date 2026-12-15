@@ -68,12 +68,12 @@ layers:
   - Wrap ()
   - ','
   - .
-  - {t: ▽, type: trans}
   - KP NLCK
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Wrap ''
+  - F8
+  - F9
+  - F10
+  - F11
   - Sft+TAB
   - Ctl+Sft+P
   - Ctl+LEFT
@@ -85,7 +85,7 @@ layers:
   - KP 8
   - KP 9
   - KP −
-  - {t: ▽, type: trans}
+  - F12
   - {t: ▽, type: trans}
   - HOME
   - ←
@@ -434,11 +434,11 @@ layers:
   - $$mdi:skip-previous$$
   - $$mdi:play-pause$$
   - $$mdi:skip-next$$
-  - PSCRN
-  - SLCK
-  - PAUSE BREAK
+  - $$mdi:volume-mute$$
+  - $$mdi:volume-minus$$
+  - $$mdi:volume-plus$$
   - GLOBE
-  - BRI MIN
+  - ''
   - BT CLR
   - ''
   - RGB SPI
@@ -446,7 +446,7 @@ layers:
   - RGB HUI
   - RGB BRI
   - RGB TOG
-  - INSERT
+  - BRI MIN
   - BRI DN
   - BRI UP
   - BRI AUTO
@@ -458,11 +458,11 @@ layers:
   - RGB HUD
   - RGB BRD
   - RGB EFF
-  - $$mdi:volume-mute$$
-  - $$mdi:volume-minus$$
-  - $$mdi:volume-plus$$
-  - ''
-  - ''
+  - INSERT
+  - PSCRN
+  - PAUSE BREAK
+  - SLCK
+  - APP
   - BOOT
   - SLEEP
   - ''
@@ -475,13 +475,13 @@ layers:
   - ''
   - ''
   - ''
-  - BT CLR ALL
+  - ''
   - $$mdi:usb$$
   - ''
   - ''
   - ''
   - ''
-  - APP
+  - BT CLR ALL
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
