@@ -435,7 +435,7 @@ layers:
   - $$mdi:play-pause$$
   - $$mdi:skip-next$$
   - PSCRN
-  - SLCK
+  - '&scroll_lock'
   - PAUSE BREAK
   - GLOBE
   - $$mdi:volume-minus$$
