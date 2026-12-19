@@ -6,7 +6,7 @@ set IMAGE=go60-zmk-config-docker
 
 :: Set revision from first parameter, default to the reviewed pin if not provided
 if "%~1"=="" (
-	set REVISION=347baccb9624ea5459e6a2b3b21d56274605f706
+	set REVISION=6f5441baebcd0681a8e92a5309b81ed4649d24c4
 ) else (
 	set REVISION=%~1
 )
